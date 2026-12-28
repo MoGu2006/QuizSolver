@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>截图速解</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="header">
+        <img class="logo" src="../icons/icon48.png" alt="" width="38" height="38" />
+        <div class="heading">
+          <h1>截图速解</h1>
+          <p id="providerLine">正在读取配置…</p>
+        </div>
+        <button id="openOptionsIcon" class="icon-btn" title="设置" aria-label="打开设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.09A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.09A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.09A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.13.38.35.72.68.98.3.24.7.37 1.1.4H21v4h-.09A1.7 1.7 0 0 0 19.4 15Z"></path>
+          </svg>
+        </button>
+      </header>
+
+      <section class="page-status">
+        <span class="dot" id="pageDot"></span>
+        <span id="pageLine">正在检查当前页面…</span>
+      </section>
+
+      <button id="captureBtn" class="btn btn-primary capture" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.1-2h6.4l1.1 2h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z"></path>
+          <circle cx="12" cy="12.5" r="3.5"></circle>
+        </svg>
+        <span>截图解题</span>
+        <span class="kbd" id="captureHotkey">Alt+L</span>
+      </button>
+      <p class="hint">点击后在当前页面拖动框选；按 <b>Esc</b> 随时取消。</p>
+      <p id="errorLine" class="error hidden"></p>
+
+      <div class="divider"></div>
+
+      <div class="quick">
+        <button id="panelBtn" class="btn btn-soft" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="4" width="17" height="16" rx="3"></rect>
+            <path d="M14 4v16"></path>
+          </svg>
+          <span>显示 / 隐藏助手面板</span>
+        </button>
+        <button id="autoBtn" class="btn btn-ghost" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+          <span>自动答题与示范学习</span>
+        </button>
+      </div>
+
+      <footer class="footer">
+        <span>只操作选项与“下一题”，不会自动提交。</span>
+        <button id="openOptions" type="button">设置与 API Key</button>
+      </footer>
+    </main>
+    <script src="../shared/common.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

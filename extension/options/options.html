@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>截图速解 · 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-mark"><img src="../icons/icon128.png" alt="" width="58" height="58" /></div>
+        <div>
+          <div class="eyebrow">截图速解 · 设置</div>
+          <h1>让截图、解题和自动作答按你的习惯工作</h1>
+          <p>DeepSeek 网页版开箱可用；也可以换成自己的 API Key。所有选项和 Key 都只保存在这台电脑的浏览器本地存储中。</p>
+        </div>
+      </header>
+
+      <main>
+        <section class="card">
+          <div class="section-head">
+            <div class="num">01</div>
+            <div>
+              <h2>选择解题大脑</h2>
+              <p>网页版复用登录态，API 模式更稳定、速度更可预期，也更适合长期使用。</p>
+            </div>
+          </div>
+          <div class="provider-grid">
+            <label class="provider-option" id="providerWebCard">
+              <input type="radio" name="provider" value="web" />
+              <span class="radio-mark"></span>
+              <span class="provider-icon web">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M3.5 9.5h17M3.5 14.5h17M12 3c2.2 2.4 3.4 5.4 3.4 9s-1.2 6.6-3.4 9c-2.2-2.4-3.4-5.4-3.4-9s1.2-6.6 3.4-9Z"></path>
+                </svg>
+              </span>
+              <span class="provider-copy">
+                <b>DeepSeek 网页版 <em>免 Key</em></b>
+                <span>用当前已登录的 chat.deepseek.com 识图答题；插件会打开一个不抢焦点的专用小窗，不覆盖你的草稿。</span>
+              </span>
+            </label>
+            <label class="provider-option" id="providerApiCard">
+              <input type="radio" name="provider" value="api" />
+              <span class="radio-mark"></span>
+              <span class="provider-icon api">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"></path>
+                </svg>
+              </span>
+              <span class="provider-copy">
+                <b>自有 API Key <em class="violet">Key</em></b>
+                <span>默认适配 DeepSeek 官方 API 的视觉模型 deepseek-flash；也支持其他 OpenAI 兼容的视觉接口。</span>
+              </span>
+            </label>
+          </div>
+
+          <div id="apiPanel" class="api-panel">
+            <div class="field-row">
+              <label class="field grow">
+                <span>API Base URL</span>
+                <input id="apiBaseUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.deepseek.com" />
+              </label>
+              <label class="field model-field">
+                <span>视觉模型</span>
+                <input id="apiModel" type="text" autocomplete="off" spellcheck="false" placeholder="deepseek-flash" />
+              </label>
+            </div>
+            <label class="field">
+              <span>API Key</span>
+              <div class="key-wrap">
+                <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..." />
+                <button id="toggleKey" type="button" class="mini-btn">显示</button>
+              </div>
+              <small>官方 API：<a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">platform.deepseek.com</a>。Key 仅保存在本地，不会发送到除你配置的 API 地址以外的位置。</small>
+            </label>
+            <div class="api-tip">
+              <b>为什么默认是 deepseek-flash？</b>
+              截图解题需要图像理解。按 DeepSeek 官方当前文档，<code>deepseek-flash</code> 支持图片输入；旧的纯文本模型不能直接看图。自定义兼容接口时，请填写支持 <code>image_url</code> 的视觉模型名称。
+            </div>
+            <div class="test-row">
+              <button id="testApiBtn" type="button" class="btn btn-ghost">测试 API 连接</button>
+              <span id="testStatus" class="inline-status"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div class="num">02</div>
+            <div>
+              <h2>截图后的动作</h2>
+              <p>自动操作只针对选择题：按内容匹配页面选项，并且永远不会自动点击“提交作业 / 交卷”。</p>
+            </div>
+          </div>
+          <div class="setting-list">
+            <label class="setting-row">
+              <span>
+                <b>答案出来后自动选择</b>
+                <small>模型返回答案后，在当前页面勾选内容匹配的选项。选项顺序随机变化也能按文字匹配。</small>
+              </span>
+              <input id="autoSelect" class="switch-input" type="checkbox" />
+              <span class="switch-ui"></span>
+            </label>
+            <label class="setting-row">
+              <span>
+                <b>答完后自动点击“下一题”</b>
+                <small>单步截图模式下，成功选择答案后自动进入下一题；最后一题会停下，不会自动提交。</small>
+              </span>
+              <input id="autoNext" class="switch-input" type="checkbox" />
+              <span class="switch-ui"></span>
+            </label>
+          </div>
+          <div class="field-row compact">
+            <label class="field small-field">
+              <span>连续自动答题上限（题）</span>
+              <input id="maxSteps" type="number" min="1" max="100" step="1" />
+              <small>防止失控的安全上限，默认 20 题。达到上限会暂停，不会提交试卷。</small>
+            </label>
+            <label class="field small-field">
+              <span>网页版等待超时（秒）</span>
+              <input id="webTimeoutSec" type="number" min="45" max="300" step="5" />
+              <small>网页版思考时间较长时可调大，默认 180 秒。</small>
+            </label>
+          </div>
+          <label class="field">
+            <span>附加解题要求（可选）</span>
+            <textarea id="extraInstruction" rows="3" maxlength="600" placeholder="例如：解析尽量简短；计算机题目给出关键步骤；答案不确定时明确说明。"></textarea>
+          </label>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div class="num">03</div>
+            <div>
+              <h2>快捷键</h2>
+              <p>用快捷键在任何普通网页上呼出截图选区或助手面板。</p>
+            </div>
+          </div>
+          <div class="shortcut-list">
+            <div class="shortcut-row">
+              <span>截图选区并解题</span>
+              <div class="shortcut-right"><kbd id="hkCapture">Alt+L</kbd></div>
+            </div>
+            <div class="shortcut-row">
+              <span>显示 / 隐藏助手面板</span>
+              <div class="shortcut-right"><kbd id="hkToggle">Alt+K</kbd></div>
+            </div>
+          </div>
+          <div class="shortcut-actions">
+            <button id="shortcutBtn" type="button" class="btn btn-ghost">打开快捷键设置</button>
+            <span class="muted">如果快捷键被其他扩展占用，可在 <code>edge://extensions/shortcuts</code> 里改成自己喜欢的组合。</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="save-bar">
+        <div id="saveStatus" class="save-status">修改后记得保存。</div>
+        <div class="save-actions">
+          <button id="resetBtn" type="button" class="btn btn-text">恢复默认值</button>
+          <button id="saveBtn" type="button" class="btn btn-primary">保存设置</button>
+        </div>
+      </footer>
+    </div>
+    <script src="../shared/common.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
